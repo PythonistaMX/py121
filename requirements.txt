@@ -1,7 +1,9 @@
-# Entorno del curso py121 (Python 3.11)
+# Entorno del curso py121 (Python 3.12)
 jupyterlab==4.6.6
 ipykernel==7.4.0
 nbformat==5.11.1
 nbclient==0.11.0
 flake8==7.5.0
 black==26.10.1
+# Base de datos de zonas horarias para zoneinfo (cuaderno 10), por si el sistema no la incluye.
+tzdata==2026.6
