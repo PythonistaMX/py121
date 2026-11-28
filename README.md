@@ -6,7 +6,7 @@
 
 Este repositorio contiene el material oficial del curso Py121, enfocado en dominar la **Biblioteca Estándar de Python** para construir aplicaciones robustas, eficientes y escalables. Es la continuación de [Py111](https://github.com/PythonistaMX/py111) y el paso previo a estructuras de datos complejas.
 
-> **⚠️ Nota Importante:** Este repositorio ha sido actualizado en 2026 con contenido moderno (Python 3.12+ y conceptos de 3.13). Si buscas el material original, puedes encontrarlo en la rama [legacy](../../tree/legacy).
+> **⚠️ Nota Importante:** Este repositorio se actualizó en 2026 para *Python* 3.12. Si buscas el material original, puedes encontrarlo en la rama [legacy](../../tree/legacy).
 
 ## 🗺️ Ruta de Aprendizaje
 
@@ -20,61 +20,74 @@ Este curso forma parte de la serie **Fundamentos de Python (py1xx)**:
 | **py131** | Estructuras de Datos y Algoritmia | Siguiente paso |
 | **py141** | Acceso a Datos con Python | Aplicación práctica |
 
+Los temas de colecciones avanzadas (`collections`) se estudian en *py131*, y los de archivos CSV y JSON, bases de datos con *SQLite* y redes y *HTTP*, en *py141*.
+
 ## 🚀 Acerca del Curso
 
-Un programa diseñado para servir como puente hacia la ingeniería de datos, desarrollo backend de alto rendimiento y orquestación de sistemas. Al completarlo serás capaz de:
+Un curso sobre la biblioteca estándar de *Python* para escribir programas robustos. Al completarlo serás capaz de:
 
-*   **Manipular datos eficientemente** utilizando colecciones avanzadas, iteradores y formatos binarios.
-*   **Interactuar con el sistema operativo**, gestionando archivos, procesos y variables de entorno.
-*   **Escribir código robusto** mediante logging avanzado, pruebas unitarias y gestión segura de recursos.
-*   **Dominar la concurrencia y los nuevos runtimes** (GIL-free) con hilos, procesos y futuros.
-*   **Implementar programación asíncrona** moderna utilizando `asyncio`.
+*   **Procesar datos y texto** con iteradores, generadores, `itertools`, `functools`, formatos binarios y expresiones regulares.
+*   **Interactuar con el sistema operativo**: argumentos de línea de órdenes, variables de entorno, subprocesos y sistema de archivos.
+*   **Escribir código robusto** mediante gestión segura de recursos, fechas con zona horaria, registro de eventos (`logging`) y pruebas unitarias (`unittest`).
+*   **Aplicar concurrencia** con hilos, procesos y ejecutores de `concurrent.futures`, sabiendo cuándo conviene cada uno.
+*   **Implementar programación asíncrona** con `asyncio` y variables de contexto.
 
 ## 📅 Temario y Estructura
 
-El contenido está dividido en cuadernos (notebooks) progresivos:
+El contenido está dividido en cuadernos (*notebooks*) progresivos.
 
-### 📚 Contenidos
+### Módulo 1: Datos y texto
 
-### Módulo 1: Datos y Algoritmos
+*   `01` - [Iteradores y generadores](01_iteradores_y_generadores.ipynb)
+*   `02` - [`itertools` y `functools`](02_itertools_y_functools.ipynb)
+*   `03` - [`bytes` y `struct`](03_bytes_y_struct.ipynb)
+*   `04` - [Expresiones regulares](04_expresiones_regulares.ipynb)
 
-*   `01` - [Colecciones Avanzadas](01_colecciones_avanzadas.ipynb)
-*   `02` - [Iteradores y Generadores](02_iteradores_y_generadores.ipynb)
-*   `03` - [Itertools y Functools](03_itertools_y_functools.ipynb)
-*   `04` - [Bytes y Struct](04_bytes_y_struct.ipynb)
-*   `05` - [Expresiones Regulares](05_expresiones_regulares.ipynb)
-*   `06` - [Datos CSV y JSON](06_datos_csv_json.ipynb)
+### Módulo 2: Programas y sistema
 
-### Módulo 2: Interacción con el Sistema
+*   `05` - [Sistema y argumentos](05_sistema_y_argumentos.ipynb)
+*   `06` - [Variables de entorno](06_variables_de_entorno.ipynb)
+*   `07` - [Subprocesos](07_subprocesos.ipynb)
+*   `08` - [`pathlib` y sistema de archivos](08_pathlib_y_sistema_de_archivos.ipynb)
 
-*   `07` - [Sistema y Argumentos](07_sistema_y_argumentos.ipynb)
-*   `08` - [Variables de Entorno](08_variables_de_entorno.ipynb)
-*   `09` - [Subprocesos y Orquestación](09_subprocesos_orquestacion.ipynb)
-*   `10` - [Pathlib y Sistema de Archivos](10_pathlib_sistema_archivos.ipynb)
-### Módulo 3: Bases de Datos y Redes
+### Módulo 3: Robustez
 
-*   `11` - [Bases de Datos con SQLite](11_bases_datos_sqlite.ipynb)
-*   `12` - [Redes y HTTP](12_redes_y_http.ipynb)
+*   `09` - [Recursos y `contextlib`](09_recursos_y_contextlib.ipynb)
+*   `10` - [Fechas y zonas horarias](10_fechas_y_zonas_horarias.ipynb)
+*   `11` - [`logging`](11_logging.ipynb)
+*   `12` - [Pruebas unitarias](12_pruebas_unitarias.ipynb)
 
-### Módulo 4: Robustez y Calidad
+### Módulo 4: Concurrencia
 
-*   `13` - [Recursos y Contextlib](13_recursos_y_contextlib.ipynb)
-*   `14` - [Logging Avanzado](14_logging_avanzado.ipynb)
-*   `15` - [Pruebas Unitarias](15_pruebas_unitarias.ipynb)
+*   `13` - [Conceptos de concurrencia](13_conceptos_de_concurrencia.ipynb)
+*   `14` - [Hilos y procesos](14_hilos_y_procesos.ipynb)
+*   `15` - [Futuros y ejecutores](15_futuros_y_ejecutores.ipynb)
 
-### Módulo 5: Tiempo y Ejecución
+### Módulo 5: Programación asíncrona
 
-*   `16` - [Datetime Moderno](16_datetime_moderno.ipynb)
-*   `17` - [Teoría de Concurrencia y Runtime](17_teoria_concurrencia.ipynb)
-*   `18` - [Hilos y Procesos](18_hilos_y_procesos.ipynb)
-*   `19` - [Futuros y Ejecutores](19_futuros_y_ejecutores.ipynb)
+*   `16` - [Fundamentos de `asyncio`](16_fundamentos_de_asyncio.ipynb)
+*   `17` - [Gestión de tareas asíncronas](17_gestion_de_tareas_asincronas.ipynb)
+*   `18` - [Sincronización asíncrona](18_sincronizacion_asincrona.ipynb)
+*   `19` - [Variables de contexto y conclusiones](19_contextvars_y_conclusiones.ipynb)
 
-### Módulo 6: Fundamentos AsyncIO
+### ✍️ Ejercicios y soluciones
 
-*   `20` - [Fundamentos de AsyncIO](20_fundamentos_asyncio.ipynb)
-*   `21` - [Gestión de Tareas Async](21_gestion_tareas_async.ipynb)
-*   `22` - [Sincronización Asíncrona](22_sincronizacion_asincrona.ipynb)
-*   `23` - [Contextvars y Conclusiones](23_contextvars_y_conclusiones.ipynb)
+Cada módulo tiene un cuaderno de ejercicios en [`ejercicios/`](ejercicios/) con enunciados y plantillas, y su cuaderno de soluciones en [`soluciones/`](soluciones/), donde cada solución se comprueba con `assert`:
+
+| Módulo | Ejercicios | Soluciones |
+| :--- | :--- | :--- |
+| 1 | [01_ejercicios_datos_y_texto](ejercicios/01_ejercicios_datos_y_texto.ipynb) | [01_ejercicios_datos_y_texto_soluciones](soluciones/01_ejercicios_datos_y_texto_soluciones.ipynb) |
+| 2 | [02_ejercicios_sistema](ejercicios/02_ejercicios_sistema.ipynb) | [02_ejercicios_sistema_soluciones](soluciones/02_ejercicios_sistema_soluciones.ipynb) |
+| 3 | [03_ejercicios_robustez](ejercicios/03_ejercicios_robustez.ipynb) | [03_ejercicios_robustez_soluciones](soluciones/03_ejercicios_robustez_soluciones.ipynb) |
+| 4 | [04_ejercicios_concurrencia](ejercicios/04_ejercicios_concurrencia.ipynb) | [04_ejercicios_concurrencia_soluciones](soluciones/04_ejercicios_concurrencia_soluciones.ipynb) |
+| 5 | [05_ejercicios_asyncio](ejercicios/05_ejercicios_asyncio.ipynb) | [05_ejercicios_asyncio_soluciones](soluciones/05_ejercicios_asyncio_soluciones.ipynb) |
+
+### 📁 Código de apoyo
+
+La carpeta [`src/`](src/) contiene módulos que usan los cuadernos:
+
+*   `estadisticas_cli.py`: programa de línea de órdenes que se construye en el cuaderno 05 y se ejecuta como subproceso en el 07.
+*   `tareas.py`: funciones de trabajo para los cuadernos 14 y 15 y los ejercicios del módulo 4; deben estar en un módulo importable para poder ejecutarse en otros procesos.
 
 ## 🛠️ Instalación y Uso
 
@@ -84,7 +97,7 @@ El contenido está dividido en cuadernos (notebooks) progresivos:
 2.  Ve a la pestaña **"Codespaces"**.
 3.  Haz clic en **"Create codespace on main"**.
 
-El entorno se iniciará automáticamente con *Python* (según `.devcontainer/devcontainer.json`), las dependencias de `requirements.txt` y las extensiones de *Jupyter*. Abre los *notebooks* y ejecútalos en ese contenedor.
+El entorno se iniciará automáticamente con *Python* 3.12 (según `.devcontainer/devcontainer.json`), las dependencias de `requirements.txt` y las extensiones de *Jupyter*. Abre los *notebooks* y ejecútalos en ese contenedor.
 
 También puedes abrir el repositorio en *VS Code* y elegir **Reopen in Container**. *Jupyter* corre dentro del contenedor.
 
@@ -98,7 +111,7 @@ Si prefieres trabajar en tu máquina:
     cd py121
     ```
 
-2.  **Crear entorno virtual (Recomendado)**
+2.  **Crear entorno virtual con *Python* 3.12 (Recomendado)**
     ```bash
     python3 -m venv venv
     source venv/bin/activate  # En Windows: venv\Scripts\activate
@@ -132,3 +145,7 @@ Con la condición de:
 *   📌 **Atribución**: Debes dar crédito apropiado, proporcionar un enlace a la licencia e indicar si se han realizado cambios.
 
 Véase el archivo [LICENSE](LICENSE) para los términos completos.
+
+---
+
+&copy; José Luis Chiquete Valdivieso. 2017-2027.
