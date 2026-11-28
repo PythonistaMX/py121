@@ -130,7 +130,7 @@ Si prefieres trabajar en tu máquina:
 
 ## 📝 Licencia
 
-Este material es desarrollado y mantenido por **José Luis Chiquete Valdivieso**.
+Este material es desarrollado y mantenido por **Pythonista®**.
 
 Copyright © 2017-2027 Pythonista®. Este aviso aplica tanto al contenido como al código.
 
