@@ -1,6 +1,6 @@
 {
   "name": "py121 · Biblioteca estándar de Python (Pythonista)",
-  "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bullseye",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
   "postCreateCommand": "python -m pip install --upgrade pip && pip install --no-cache-dir -r requirements.txt",
   "customizations": {
     "vscode": {
