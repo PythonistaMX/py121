@@ -132,7 +132,14 @@ Si prefieres trabajar en tu máquina:
 
 Este material es desarrollado y mantenido por **José Luis Chiquete Valdivieso**.
 
-Este proyecto está bajo la licencia **Creative Commons Atribución 4.0 Internacional (CC-BY 4.0)**.
+Este repositorio tiene **dos licencias**, según el tipo de material:
+
+| Material | Licencia |
+| :--- | :--- |
+| **Contenido**: textos, explicaciones y celdas *Markdown* de los cuadernos (incluidos `ejercicios/` y `soluciones/`), este `README.md` y demás documentación | [Creative Commons Atribución 4.0 Internacional (CC-BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es) |
+| **Código**: las celdas de código de los cuadernos y los archivos de [`src/`](src/) | [Licencia MIT](LICENSE) |
+
+### Contenido: CC-BY 4.0
 
 Eres libre de:
 
@@ -144,7 +151,11 @@ Con la condición de:
 
 *   📌 **Atribución**: Debes dar crédito apropiado, proporcionar un enlace a la licencia e indicar si se han realizado cambios.
 
-Véase el archivo [LICENSE](LICENSE) para los términos completos.
+El pie de cada cuaderno indica esta licencia.
+
+### Código: MIT
+
+Puedes usar, copiar, modificar, fusionar, publicar, distribuir, sublicenciar y vender copias del código, con la condición de incluir el aviso de derechos de autor y el texto de la licencia en todas las copias o partes sustanciales. El código se proporciona «tal cual», sin garantía de ningún tipo. Véase el archivo [LICENSE](LICENSE) para los términos completos.
 
 ---
 
