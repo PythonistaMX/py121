@@ -1,8 +1,9 @@
 ---
-# Valida la estructura y la sintaxis de las celdas de código.
-# No se ejecutan los cuadernos en esta CI: varios muestran errores a
-# propósito y aún no llevan la etiqueta raises-exception que usa py311.
-# Un job aparte recorre el historial con gitleaks.
+# Ejecuta los cuadernos principales y las soluciones con nbclient.
+# Las celdas con error didáctico llevan raises-exception; se comprueba
+# que sí produzcan un error. Los enunciados de ejercicios/ solo se
+# validan en estructura y sintaxis (no se ejecutan). Un job aparte
+# recorre el historial con gitleaks.
 
 name: Notebooks Smoke Test
 
@@ -38,62 +39,22 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-
-      - name: Validar notebooks y sintaxis
-        run: |
-          python - <<'PY'
-          import ast
-          import glob
-          import os
-          import sys
-
-          import nbformat
-
-          NOTEBOOKS = sorted(glob.glob("[0-9][0-9]_*.ipynb"))
-          NOTEBOOKS += sorted(glob.glob(os.path.join(
-              "soluciones", "[0-9][0-9]_*_soluciones.ipynb"
-          )))
-          NOTEBOOKS = [
-              p for p in NOTEBOOKS if "Copy" not in os.path.basename(p)
-          ]
-          if not NOTEBOOKS:
-              sys.exit("[VALIDACIÓN] No se encontraron notebooks.")
-
-          fallas = []
-          for path in NOTEBOOKS:
-              nb = nbformat.read(path, as_version=4)
-              nbformat.validate(nb)
-              for i, cell in enumerate(nb.cells):
-                  if cell.cell_type != "code":
-                      continue
-                  fuente = "\n".join(
-                      l for l in cell.source.splitlines()
-                      if not l.lstrip().startswith(("%", "!"))
-                  )
-                  try:
-                      compile(
-                          fuente,
-                          f"{path}[{i}]",
-                          "exec",
-                          flags=(
-                              ast.PyCF_ALLOW_TOP_LEVEL_AWAIT
-                              | ast.PyCF_ONLY_AST
-                          ),
-                      )
-                  except SyntaxError as exc:
-                      fallas.append(f"{path} celda {i}: {exc}")
-              print(f"[OK] {path}")
-          if fallas:
-              print(
-                  "\n[VALIDACIÓN] Fallaron:",
-                  *fallas,
-                  sep="\n  - ",
-              )
-              sys.exit(1)
-          PY
+          python -m ipykernel install --user --name python3
 
       - name: Comprobar el enlace del logo de portada
         run: python .github/scripts/validar_pythonista.py
+
+      - name: Validar cuadernos, pies e introducciones
+        run: python .github/scripts/validar_cuadernos.py
+
+      - name: Compilar los módulos de src
+        run: |
+          if [ -d src ]; then
+            python -m compileall -q src
+          fi
+
+      - name: Ejecutar cuadernos y soluciones
+        run: python .github/scripts/ejecutar_cuadernos.py
 
   gitleaks:
     runs-on: ubuntu-latest
