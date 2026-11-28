@@ -1,0 +1,5 @@
+# Falso positivo: en el commit aa6424d un token= aparece en el HTML
+# guardado como salida de una celda de 09_introduccion_a_requests.ipynb
+# (página pública). El archivo ya no está en el árbol. No se reescribe
+# el historial.
+aa6424d486053c64124ded79ae23cb03aa6ccf2b:09_introduccion_a_requests.ipynb:generic-api-key:5686

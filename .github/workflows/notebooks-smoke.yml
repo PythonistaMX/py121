@@ -1,10 +1,12 @@
+---
 # Valida la estructura y la sintaxis de las celdas de código.
-# No se ejecutan los cuadernos en esta CI: varios muestran errores a propósito
-# y aún no llevan la etiqueta raises-exception que usa py311.
+# No se ejecutan los cuadernos en esta CI: varios muestran errores a
+# propósito y aún no llevan la etiqueta raises-exception que usa py311.
+# Un job aparte recorre el historial con gitleaks.
 
 name: Notebooks Smoke Test
 
-on:
+"on":
   pull_request:
     branches: [main]
   push:
@@ -19,12 +21,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
 
       - name: Configurar Python 3.12
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        # v7.1.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
           cache: pip
@@ -46,8 +50,12 @@ jobs:
           import nbformat
 
           NOTEBOOKS = sorted(glob.glob("[0-9][0-9]_*.ipynb"))
-          NOTEBOOKS += sorted(glob.glob(os.path.join("soluciones", "[0-9][0-9]_*_soluciones.ipynb")))
-          NOTEBOOKS = [p for p in NOTEBOOKS if "Copy" not in os.path.basename(p)]
+          NOTEBOOKS += sorted(glob.glob(os.path.join(
+              "soluciones", "[0-9][0-9]_*_soluciones.ipynb"
+          )))
+          NOTEBOOKS = [
+              p for p in NOTEBOOKS if "Copy" not in os.path.basename(p)
+          ]
           if not NOTEBOOKS:
               sys.exit("[VALIDACIÓN] No se encontraron notebooks.")
 
@@ -59,19 +67,43 @@ jobs:
                   if cell.cell_type != "code":
                       continue
                   fuente = "\n".join(
-                      l for l in cell.source.splitlines() if not l.lstrip().startswith(("%", "!"))
+                      l for l in cell.source.splitlines()
+                      if not l.lstrip().startswith(("%", "!"))
                   )
                   try:
                       compile(
                           fuente,
                           f"{path}[{i}]",
                           "exec",
-                          flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT | ast.PyCF_ONLY_AST,
+                          flags=(
+                              ast.PyCF_ALLOW_TOP_LEVEL_AWAIT
+                              | ast.PyCF_ONLY_AST
+                          ),
                       )
                   except SyntaxError as exc:
                       fallas.append(f"{path} celda {i}: {exc}")
               print(f"[OK] {path}")
           if fallas:
-              print("\n[VALIDACIÓN] Fallaron:", *fallas, sep="\n  - ")
+              print(
+                  "\n[VALIDACIÓN] Fallaron:",
+                  *fallas,
+                  sep="\n  - ",
+              )
               sys.exit(1)
           PY
+
+      - name: Comprobar el enlace del logo de portada
+        run: python .github/scripts/validar_pythonista.py
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Detectar secretos en el historial
+        run: bash .github/scripts/ejecutar_gitleaks.sh
