@@ -132,6 +132,8 @@ Si prefieres trabajar en tu máquina:
 
 Este material es desarrollado y mantenido por **José Luis Chiquete Valdivieso**.
 
+Copyright © 2017-2027 Pythonista®. Este aviso aplica tanto al contenido como al código.
+
 Este repositorio tiene **dos licencias**, según el tipo de material:
 
 | Material | Licencia |
@@ -159,4 +161,4 @@ Puedes usar, copiar, modificar, fusionar, publicar, distribuir, sublicenciar y v
 
 ---
 
-&copy; José Luis Chiquete Valdivieso. 2017-2027.
+&copy; Pythonista®. 2017-2027.
