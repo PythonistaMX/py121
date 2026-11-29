@@ -6,7 +6,7 @@
 
 Este repositorio contiene el material oficial del curso Py121, enfocado en dominar la **Biblioteca Estándar de Python** para construir aplicaciones robustas, eficientes y escalables. Es la continuación de [Py111](https://github.com/PythonistaMX/py111) y el paso previo a estructuras de datos complejas.
 
-> **⚠️ Nota Importante:** Este repositorio se actualizó para *Python* 3.15. Si buscas el material original, puedes encontrarlo en la rama [legacy](../../tree/legacy).
+> **⚠️ Nota Importante:** Este repositorio se actualizó en 2026 para *Python* 3.15. Si buscas el material original, puedes encontrarlo en la rama [legacy](../../tree/legacy).
 
 ## 🗺️ Ruta de Aprendizaje
 
