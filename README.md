@@ -6,7 +6,7 @@
 
 Este repositorio contiene el material oficial del curso Py121, enfocado en dominar la **Biblioteca Estándar de Python** para construir aplicaciones robustas, eficientes y escalables. Es la continuación de [Py111](https://github.com/PythonistaMX/py111) y el paso previo a estructuras de datos complejas.
 
-> **⚠️ Nota Importante:** Este repositorio se actualizó en 2026 para *Python* 3.12. Si buscas el material original, puedes encontrarlo en la rama [legacy](../../tree/legacy).
+> **⚠️ Nota Importante:** Este repositorio se actualizó en 2026 para *Python* 3.15. Si buscas el material original, puedes encontrarlo en la rama [legacy](../../tree/legacy).
 
 ## 🗺️ Ruta de Aprendizaje
 
@@ -97,7 +97,7 @@ La carpeta [`src/`](src/) contiene módulos que usan los cuadernos:
 2.  Ve a la pestaña **"Codespaces"**.
 3.  Haz clic en **"Create codespace on main"**.
 
-El entorno se iniciará automáticamente con *Python* 3.12 (según `.devcontainer/devcontainer.json`), las dependencias de `requirements.txt` y las extensiones de *Jupyter*. Abre los *notebooks* y ejecútalos en ese contenedor.
+El entorno se iniciará automáticamente con *Python* 3.15 (según `.devcontainer/devcontainer.json`), las dependencias de `requirements.txt` y las extensiones de *Jupyter*. Abre los *notebooks* y ejecútalos en ese contenedor.
 
 También puedes abrir el repositorio en *VS Code* y elegir **Reopen in Container**. *Jupyter* corre dentro del contenedor.
 
@@ -111,7 +111,7 @@ Si prefieres trabajar en tu máquina:
     cd py121
     ```
 
-2.  **Crear entorno virtual con *Python* 3.12 (Recomendado)**
+2.  **Crear entorno virtual con *Python* 3.15 (Recomendado)**
     ```bash
     python3 -m venv venv
     source venv/bin/activate  # En Windows: venv\Scripts\activate
